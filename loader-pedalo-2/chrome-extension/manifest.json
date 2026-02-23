@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Pedalo Mangrove Loading",
+  "version": "1.0.0",
+  "description": "Affiche une animation de pédalo dans un cercle mangrove lors du chargement des pages. Affiche une animation de pédalo en bas de la fenêtre de navigateur de manière aléatoire.",
+  
+  "permissions": [
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pedalo.svg", "roue-av.svg", "roue-arr.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+/* Reset pour l'overlay */
+#pedalo-loading-overlay * {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+#pedalo-loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: transparent;
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+    padding: 1rem;
+}
+
+.pedalo-container-loader {
+    width: min(90%, 1200px);
+    height: min(90vh, 600px);
+    max-height: 90vh;
+    /* background-color: #fff; */
+    background-color: transparent;
+    position: relative;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+    border-radius: 15px;
+    padding: 2rem 1rem;
+}
+
+.pedalo-bloc-title {
+    position: absolute;
+    left: 50%;
+    top: 30%;
+    transform: translate(-50%, -50%);
+    font-family: sans-serif;
+    font-size: clamp(2rem, 8vw, 60px);
+    font-weight: bold;
+    color: #ee7038;
+    display: flex;
+    white-space: nowrap;
+}
+
+.pedalo-pending {
+    position: absolute;
+    left: 100%;
+    top: 0%;                
+    font-size: clamp(2rem, 8vw, 60px);
+    font-weight: normal;
+    color: #ee7038;
+}
+
+.pedalo-loader {
+    width: min(95%, calc(100% - 2rem));
+    height: clamp(40px, 8vh, 60px);
+    background-color: #e0e0e0;
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translate(-50%, 0);
+    border-radius: 15px;
+}
+
+.pedalo-progress-background {
+    width: 100%;
+    height: 100%;
+    background-color: #e0e0e0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 15px;
+    z-index: 2;
+}
+
+.pedalo-progress {
+    width: 10%;
+    height: 100%;
+    background-color: #5e7d78;
+    border-radius: 15px;
+    z-index: 3;
+    position: relative;
+}
+
+.pedalo-number {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    font-size: clamp(12px, 2vw, 14px);
+    font-weight: bold;
+    font-family: sans-serif;
+    color: #5e7d78;
+}
+
+.pedalo-bloc-pedalo {
+    position: absolute;
+    left: 0%;
+    bottom: 22%;
+    width: auto;
+    height: 100%;
+    z-index: 1;
+    transform-origin: center center;
+    transition: transform 0.5s ease-in-out;
+}
+
+@media (max-width: 768px) {
+    .pedalo-bloc-pedalo {
+        scale: 0.7;
+    }
+}
+
+@media (max-width: 480px) {
+    .pedalo-bloc-pedalo {
+        scale: 0.5;
+    }
+}
+
+.pedalo-pedalo {
+    position: absolute;
+    left: 0%;
+    bottom: 10%;
+    width: clamp(100px, 25vw, 200px);
+    height: auto;
+}
+
+.pedalo-roue-arriere {
+    height: clamp(44px, 12vw, 88px);
+    width: clamp(44px, 12vw, 88px);
+    position: absolute;
+    left: 0%;
+    bottom: 10%;
+    transform-origin: center center;
+}
+
+.pedalo-roue-avant {
+    height: clamp(28px, 8vw, 55px);
+    width: clamp(28px, 8vw, 55px);
+    position: absolute;
+    left: clamp(55px, 15vw, 109px);
+    bottom: 40%;
+    transform-origin: center center;
+}
+
+.pedalo-arbre {
+    position: absolute;
+    right: 0%;
+    bottom: 10%;
+    width: auto;
+    height: clamp(150px, 40vh, 300px);
+    max-height: 80%;
+    max-width: clamp(100px, 20vw, 200px);
+}

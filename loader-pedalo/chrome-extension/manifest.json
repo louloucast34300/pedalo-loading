@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Pedalo Loading",
+  "version": "1.0.0",
+  "description": "Affiche une animation de pédalo lors du chargement des pages",
+  "permissions": [
+    "tabs"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["overlay.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["pedalo-2.png", "roue-av.svg", "roue-arr.svg", "arbre.svg"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}
